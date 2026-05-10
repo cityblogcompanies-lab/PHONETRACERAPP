@@ -1,0 +1,6 @@
+{
+  "exclude": ["Open-Source-HLR-HSS", "node_modules"],
+  "typeCheckingMode": "off",
+  "reportMissingTypeStubs": false,
+  "reportMissingImports": false
+}

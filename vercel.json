@@ -1,0 +1,92 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "functions": {
+    "src/app/api/**": {
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  },
+  "env": [
+    {
+      "key": "JWT_SECRET",
+      "description": "JWT secret key (minimum 32 characters)",
+      "value": "@JWT_SECRET"
+    },
+    {
+      "key": "NODE_ENV",
+      "default": "production"
+    },
+    {
+      "key": "HLR_HSS_BASE_URL",
+      "description": "HLR/HSS API base URL"
+    },
+    {
+      "key": "HLR_HSS_API_KEY",
+      "description": "HLR/HSS API key",
+      "value": "@HLR_HSS_API_KEY"
+    },
+    {
+      "key": "VLR_BASE_URL",
+      "description": "VLR API base URL"
+    },
+    {
+      "key": "VLR_API_KEY",
+      "description": "VLR API key",
+      "value": "@VLR_API_KEY"
+    },
+    {
+      "key": "CDR_BASE_URL",
+      "description": "CDR API base URL"
+    },
+    {
+      "key": "CDR_API_KEY",
+      "description": "CDR API key",
+      "value": "@CDR_API_KEY"
+    },
+    {
+      "key": "EIR_BASE_URL",
+      "description": "EIR API base URL"
+    },
+    {
+      "key": "EIR_API_KEY",
+      "description": "EIR API key",
+      "value": "@EIR_API_KEY"
+    }
+  ],
+  "public": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    }
+  ],
+  "regions": ["iad1"],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1",
+      "methods": ["GET", "POST", "PUT", "DELETE", "PATCH"],
+      "maxDuration": 60
+    }
+  ]
+}
